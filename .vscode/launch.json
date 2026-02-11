@@ -1,0 +1,28 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+
+        {
+            "name": "(gdb) Launch", // 在 VS Code 左侧调试栏显示的名称
+            "type": "cppdbg", // 调试类型，必须安装了 C/C++ 插件才能使用
+            "request": "launch", // 请求类型：启动程序
+            "program": "${workspaceFolder}/build/${fileBasenameNoExtension}.out", // 【核心】必须与 tasks.json 中的输出路径完全一致
+            "args": [], // 如果程序运行需要输入参数，写在这里
+            "stopAtEntry": false, // 是否在 main 函数入口处自动暂停
+            "cwd": "${fileDirname}", // 调试时的当前工作目录
+            "environment": [],
+            "externalConsole": false, // 使用集成终端，避免无图形环境下外部控制台无法启动
+            // "console": "integratedTerminal",
+            "MIMode": "gdb", // 指定使用 Linux 的标准调试器 GDB
+            "setupCommands": [
+                {
+                    "description": "为 gdb 启用整齐打印",
+                    "text": "-enable-pretty-printing", // 让变量显示得更人类可读（如 vector 里的元素）
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "C++ build", // 【生命线】必须与 tasks.json 的 label 完全一致！
+            "miDebuggerPath": "/usr/bin/gdb" // 调试器 gdb 的路径
+        }
+    ]
+}

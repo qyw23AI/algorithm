@@ -1,0 +1,29 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild", 
+            "label": "C++ build", // 任务的“名字”，对应 launch.json 中的 preLaunchTask
+            "command": "/usr/bin/g++", // 编译器的绝对路径，Linux 下通常是这个
+            "args": [
+                "-fdiagnostics-color=always", // 允许编译器输出带颜色的错误提示
+                "-g", // 【关键】添加调试信息，不加这个就无法打断点调试
+                "${file}", // 代表当前你打开并激活的那个 .cpp 文件
+                "-o", // 标志：后面跟着的是输出的可执行文件名
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.out" // 输出路径：当前文件夹/原文件名.out
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}" // 在当前文件所在目录执行此命令
+            },
+            "problemMatcher": [
+                "$gcc" // 使用 gcc 风格的错误匹配器，方便 VS Code 识别报错位置
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true // 设为默认构建任务，按 Ctrl+Shift+B 即可触发
+            },
+            "detail": "使用 g++ 编译器生成的调试任务"
+        }
+    ]
+}
