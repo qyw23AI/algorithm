@@ -16,3 +16,6 @@ public:
         return timeSum;
     }
 };
+int main(){
+    return 0;
+}
