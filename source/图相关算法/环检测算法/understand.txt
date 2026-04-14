@@ -1,0 +1,28 @@
+环检测算法：
+    见到可能发发生循环依赖，比如导入包、任务调度系统。
+    将依赖问题，转化成有向图这种数据结构，只要图中存在环，那就说明存在循环依赖。
+
+常用的邻接表建图函数：
+编号连续时
+vector<vector<int>> buildGraph(int numCourses, vector<vector<int>>& prerequisites){
+    //先建graph，numCourses个节点
+    vector<vector<int>> graph(numCourses);
+    for(auto & edge: prerequisites){
+        int from = edge[1], to = edge[0];
+        graph[from].push_back(to);
+    }
+    return graph;
+}
+编号不连续时，使用map或者unordered_map
+unordered_map<int, vector<int>> buildGraphMap(const vector<vector<int>>& prerequisites) {
+    unordered_map<int, vector<int>> graph;
+    for (auto& edge : prerequisites) {
+        graph[edge[1]].push_back(edge[0]);
+    }
+    return graph;
+}
+
+如果还需要返回我们发现的环所包含的所有节点，需要怎么做？
+注意：onPath是无法解决这个返回问题的，因为onPath并不只是将环中的节点设置为true
+所以我们应该使用一个stack来保存路径上的所有节点，
+如： 1 2 3 4 5 6 7 8 9 然后当再次遇到 5,则将出栈到 5为止
